@@ -336,7 +336,7 @@ html {
 }
 
 
-/* ARTEX sidebar: uppercase navigation and red-tinted icons. */
+/* TORQUEX sidebar: uppercase navigation and red-tinted icons. */
 [data-slot="sidebar"],
 [data-sidebar="sidebar"] {
   text-transform: uppercase;
@@ -354,7 +354,7 @@ html {
   color: var(--sidebar-primary-foreground);
 }
 
-/* ARTEX highlight treatments: sidebar FINDINGS + critical findings stat. */
+/* TORQUEX highlight treatments: sidebar FINDINGS + critical findings stat. */
 .console-findings-nav {
   position: relative;
   overflow: hidden;
@@ -518,7 +518,7 @@ html {
 }
 
 
-/* Locked ARTEX typography, regardless of the old font preference attribute. */
+/* Locked TORQUEX typography, regardless of the old font preference attribute. */
 :root {
   --font-heading: satoshi, "satoshi Fallback";
   --font-sans: Geist, "Geist Fallback", "Segoe UI", sans-serif;

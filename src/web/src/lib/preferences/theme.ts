@@ -12,7 +12,7 @@ export type ResolvedThemeMode = "light" | "dark";
 
 export const THEME_PRESET_OPTIONS = [
   {
-    label: "ARTEX",
+    label: "TORQUEX",
     value: "default",
     primary: {
       light: "#ef1d2d",

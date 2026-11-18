@@ -3,11 +3,11 @@ import packageJson from "../../package.json";
 const currentYear = new Date().getFullYear();
 
 export const APP_CONFIG = {
-  name: "ARTEX",
+  name: "TORQUEX",
   version: packageJson.version,
-  copyright: `© ${currentYear}, ARTEX.`,
+  copyright: `© ${currentYear}, TORQUEX.`,
   meta: {
-    title: "ARTEX — Autonomous Pentesting Console",
+    title: "TORQUEX — Autonomous Pentesting Console",
     description: "LLM-driven autonomous pentesting console",
   },
 };
