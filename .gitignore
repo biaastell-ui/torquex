@@ -1,0 +1,18 @@
+# local runtime config / secrets
+.env
+.env.*
+!.env.example
+
+# generated build and image artifacts
+build-context/
+dist/
+.gocache/
+.docker-config/
+.chrome-profile*/
+
+# OS / editor
+.DS_Store
+*.log
+*.swp
+.idea/
+.vscode/
