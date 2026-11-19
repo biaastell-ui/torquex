@@ -54,7 +54,7 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   const token =
-    request.cookies.get("artex_token")?.value ?? request.cookies.get("artex_token")?.value;
+    request.cookies.get("torquex_token")?.value ?? request.cookies.get("artex_token")?.value;
   const isAuthPage = AUTH_PAGES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 
   // 未登录 → 跳转登录页

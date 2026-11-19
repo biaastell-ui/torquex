@@ -11,8 +11,8 @@ export function setLocalStorageValue(key: string, value: string) {
 }
 
 function legacyKeyFor(key: string): string | null {
-  if (key.startsWith("artex.")) return `artex.${key.slice("artex.".length)}`;
-  if (key.startsWith("artex_")) return `artex_${key.slice("artex_".length)}`;
+  if (key.startsWith("torquex.")) return `artex.${key.slice("torquex.".length)}`;
+  if (key.startsWith("torquex_")) return `artex_${key.slice("torquex_".length)}`;
   return null;
 }
 

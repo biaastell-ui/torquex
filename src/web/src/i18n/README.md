@@ -18,7 +18,7 @@
 - 通知推送页的六类渠道表单、全局设置、过滤条件摘要、投递列表、状态与时间、常见校验错误及演示模式提示；Webhook 模板语法和第三方响应保留原文。
 - 数量文案的英文单复数；切换语言时设置表单不重新加载，已展开的执行记录按新语言显示标签，原始命令与输出保持原文。
 
-English is the default language for this ARTEX build. Static HTML and the first client render use English; after mount the UI reads `localStorage.artex_locale`. Chinese remains available from the language switch.
+English is the default language for this TORQUEX build. Static HTML and the first client render use English; after mount the UI reads `localStorage.artex_locale`. Chinese remains available from the language switch.
 
 ## 页面覆盖（2026-11-10 本轮）
 
