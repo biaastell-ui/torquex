@@ -305,7 +305,7 @@ func TestTaskFilesAuthAndHead(t *testing.T) {
 			path = ""
 		}
 		req := httptest.NewRequest("HEAD", "/api/tasks/313/files/"+action+"?path="+path, nil)
-		req.AddCookie(&http.Cookie{Name: "artex_token", Value: token})
+		req.AddCookie(&http.Cookie{Name: "torquex_token", Value: token})
 		rec := httptest.NewRecorder()
 		handler.ServeHTTP(rec, req)
 		if rec.Code != 200 || rec.Body.Len() != 0 {

@@ -19,7 +19,7 @@ import (
 
 const basicAuthKey = "auth.http_basic"
 const (
-	basicAuthCookie       = "artex_basic_auth"
+	basicAuthCookie       = "torquex_basic_auth"
 	legacyBasicAuthCookie = "artex_basic_auth"
 )
 const basicAuthTTL = 12 * time.Hour
@@ -92,7 +92,7 @@ func (s *Server) basicAuthSigningKeyFor(salt string) []byte {
 }
 
 func (s *Server) basicAuthSigningKey() []byte {
-	return s.basicAuthSigningKeyFor("artex/http-basic-auth/session/v1")
+	return s.basicAuthSigningKeyFor("torquex/http-basic-auth/session/v1")
 }
 
 func (s *Server) legacyBasicAuthSigningKey() []byte {
@@ -106,7 +106,7 @@ func (s *Server) parseBasicAuthCookie(value string, cfg basicAuthConfig) bool {
 		key []byte
 		aud string
 	}{
-		{s.basicAuthSigningKey(), "artex-basic-auth"},
+		{s.basicAuthSigningKey(), "torquex-basic-auth"},
 		{s.basicAuthSigningKey(), "artex-basic-auth"},
 		{s.legacyBasicAuthSigningKey(), "artex-basic-auth"},
 	} {
@@ -145,7 +145,7 @@ func (s *Server) setBasicAuthCookie(w http.ResponseWriter, r *http.Request, cfg 
 	if cfg.Enabled {
 		now := time.Now()
 		token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
-			Subject: cfg.Revision, Audience: jwt.ClaimStrings{"artex-basic-auth"},
+			Subject: cfg.Revision, Audience: jwt.ClaimStrings{"torquex-basic-auth"},
 			IssuedAt: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(now.Add(basicAuthTTL)),
 		}).SignedString(s.basicAuthSigningKey())
 		if err != nil {
@@ -182,7 +182,7 @@ func (s *Server) requireBasicAuth(next http.Handler) http.Handler {
 			// Background requests use Bearer auth. Challenging them with Basic
 			// can trap the browser in repeated native dialogs. Let the client
 			// reload the current page once to renew only the outer session.
-			w.Header().Set("X-Artex-Auth", "basic")
+			w.Header().Set("X-Torquex-Auth", "basic")
 			if !strings.HasPrefix(r.URL.Path, "/api/") || r.URL.Path == "/api/basic-auth/check" || r.URL.Path == "/api/health" {
 				w.Header().Set("WWW-Authenticate", `Basic realm="Restricted", charset="UTF-8"`)
 			}

@@ -159,7 +159,7 @@ func TestMCPServerAuthentication(t *testing.T) {
 	}
 	// The token is accepted from the Authorization header only.
 	r := httptest.NewRequest(http.MethodPost, mcpEndpointPath+"?token="+mcpTestReadToken, strings.NewReader(ping))
-	r.AddCookie(&http.Cookie{Name: "artex_token", Value: mcpTestReadToken})
+	r.AddCookie(&http.Cookie{Name: "torquex_token", Value: mcpTestReadToken})
 	w := httptest.NewRecorder()
 	s.Handler().ServeHTTP(w, r)
 	if w.Code != http.StatusUnauthorized {
@@ -179,7 +179,7 @@ func TestMCPServerBypassesBasicAuthGate(t *testing.T) {
 
 	health := httptest.NewRecorder()
 	s.Handler().ServeHTTP(health, httptest.NewRequest(http.MethodGet, "/api/health", nil))
-	if health.Code != http.StatusUnauthorized || health.Header().Get("X-Artex-Auth") != "basic" {
+	if health.Code != http.StatusUnauthorized || health.Header().Get("X-Torquex-Auth") != "basic" {
 		t.Fatalf("gate should still protect /api: status=%d", health.Code)
 	}
 	ping := `{"jsonrpc":"2.0","id":1,"method":"ping"}`

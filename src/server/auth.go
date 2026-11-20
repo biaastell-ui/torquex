@@ -17,7 +17,7 @@ import (
 )
 
 const (
-	authUsername   = "ARTEX"
+	authUsername   = "TORQUEX"
 	jwtKeyFilename = "jwt.key"
 	authPassKey    = "auth.password_hash"
 	jwtTTL         = 7 * 24 * time.Hour
@@ -84,7 +84,7 @@ func loadOrCreateJWTKey(keyDir, dataDir string) ([]byte, error) {
 	return buf, nil
 }
 
-// signJWT issues a 7-day HS256 token for the built-in ARTEX user.
+// signJWT issues a 7-day HS256 token for the built-in TORQUEX user.
 func signJWT(key []byte) (string, error) {
 	return jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.RegisteredClaims{
 		Subject:   authUsername,
@@ -105,12 +105,12 @@ func verifyJWT(tokenStr string, key []byte) bool {
 }
 
 // extractToken reads the JWT from Authorization: Bearer header,
-// artex_token cookie (legacy artex_token accepted), or ?token= query param.
+// torquex_token cookie (legacy artex_token accepted), or ?token= query param.
 func extractToken(r *http.Request) string {
 	if h := r.Header.Get("Authorization"); strings.HasPrefix(h, "Bearer ") {
 		return strings.TrimPrefix(h, "Bearer ")
 	}
-	for _, name := range []string{"artex_token", "artex_token"} {
+	for _, name := range []string{"torquex_token", "artex_token"} {
 		if c, err := r.Cookie(name); err == nil && c.Value != "" {
 			return c.Value
 		}
