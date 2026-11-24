@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 #
-# ARTEX runtime image.
+# TORQUEX runtime image.
 #
 # This is a rebranded, data-free distribution of ARTEX (AGPL-3.0). See NOTICE.
 # The image contains only the application binary, its upstream skills, the
@@ -8,7 +8,7 @@
 # data/ directory, .env, config.json, jwt.key, logs, or custom skills.
 #
 # Build (from the staged, data-free context created by build.sh):
-#   docker build --build-arg VERSION=0.5.1 -t artex:0.5.1 .
+#   docker build --build-arg VERSION=0.5.1 -t torquex:0.5.1 .
 FROM python:3.12-slim-bookworm
 
 ARG TARGETARCH
@@ -18,13 +18,13 @@ ARG PLAYWRIGHT_MCP_VERSION=0.0.83
 ARG PLAYWRIGHT_CLI_VERSION=0.1.22
 ARG PLAYWRIGHT_VERSION=1.64.1
 
-LABEL org.opencontainers.image.title="ARTEX" \
-      org.opencontainers.image.description="ARTEX — rebranded, data-free distribution of ARTEX, an AI-assisted security scanning console" \
+LABEL org.opencontainers.image.title="TORQUEX" \
+      org.opencontainers.image.description="TORQUEX — rebranded, data-free distribution of ARTEX, an AI-assisted security scanning console" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.source="https://github.com/RuoJi6/ARTEX" \
       org.opencontainers.image.base.name="docker.io/library/python:3.12-slim-bookworm" \
-      org.opencontainers.image.ref.name="artex"
+      org.opencontainers.image.ref.name="torquex"
 
 # Recon tooling commonly used by the application's skills.
 RUN apt-get update && apt-get install -y --no-install-recommends \

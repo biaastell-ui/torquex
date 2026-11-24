@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ARTEX — clean, reproducible build.
+# TORQUEX — clean, reproducible build.
 #
 # Builds the static UI, the Linux binaries (arm64 + amd64), stages a minimal
 # Docker context, verifies that no personal/runtime data can leak into it, and
@@ -17,7 +17,7 @@ SRC="${SRC:-$ROOT/src}"
 CTX="$ROOT/build-context"
 DIST="$ROOT/dist"
 VERSION="${VERSION:-0.5.1}"
-IMAGE="${IMAGE:-artex}"
+IMAGE="${IMAGE:-torquex}"
 BUILD_DOCKER=1
 [[ "${1:-}" == "--no-docker" ]] && BUILD_DOCKER=0
 
@@ -125,11 +125,11 @@ cp "$ROOT/README.md" "$DIST/README.md"
 cp "$ROOT/docker-compose.yml" "$DIST/docker-compose.yml"
 cp "$ROOT/.env.example" "$DIST/.env.example"
 cp "$SRC/LICENSE" "$SRC/NOTICE" "$DIST/"
-tar czf "$DIST/artex-$VERSION-source.tar.gz" \
+tar czf "$DIST/torquex-$VERSION-source.tar.gz" \
   --exclude='node_modules' --exclude='.next' --exclude='src/web/out' \
   --exclude='src/server/webui/dist' --exclude='.DS_Store' \
   -C "$ROOT" src README.md docker-compose.yml .env.example NOTICE LICENSE
 
 log "done"
 printf '  image:  %s:%s (and :latest)\n' "$IMAGE" "$VERSION"
-printf '  source: %s\n' "$DIST/artex-$VERSION-source.tar.gz"
+printf '  source: %s\n' "$DIST/torquex-$VERSION-source.tar.gz"

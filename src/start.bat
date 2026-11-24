@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul 2>&1
-rem ARTEX supervisor for Windows.
+rem TORQUEX supervisor for Windows.
 rem
 rem Usage:
 rem   start.bat                  run in the foreground (Ctrl-C to stop)
@@ -16,7 +16,7 @@ cd /d "%~dp0"
 
 set "BIN=artex.exe"
 if not exist "%BIN%" (
-	echo [artex] executable %BIN% not found 1>&2
+	echo [torquex] executable %BIN% not found 1>&2
 	exit /b 1
 )
 
@@ -28,11 +28,11 @@ set /a delay=1
 set "code=!ERRORLEVEL!"
 
 if "!code!"=="0" (
-	echo [artex] exited normally
+	echo [torquex] exited normally
 	exit /b 0
 )
 
-echo [artex] abnormal exit ^(code=!code!^), restarting in !delay!s 1>&2
+echo [torquex] abnormal exit ^(code=!code!^), restarting in !delay!s 1>&2
 rem timeout is unavailable on some Windows versions; ping gives a portable delay.
 set /a pings=!delay!+1
 ping -n !pings! 127.0.0.1 >nul 2>&1
