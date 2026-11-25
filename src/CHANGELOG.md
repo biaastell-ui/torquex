@@ -8,11 +8,11 @@
 
 ### Changed
 
-- Rebranded distribution: product name ARTEX, red / very-dark-grey theme,
+- Rebranded distribution: product name TORQUEX, red / very-dark-grey theme,
   new logo and icon, uppercase sidebar, English default.
 - Removed the upstream update badge, update card, `/api/update/*` endpoints,
   self-update package, release CI, and upstream release builder.
-- Renamed browser-visible cookies, headers and storage keys to ARTEX with
+- Renamed browser-visible cookies, headers and storage keys to TORQUEX with
   legacy ARTEX fallbacks.
 - Fixed English UI leaking Chinese built-in agent names/descriptions on the
   chat page by using the localized agent-display helpers.

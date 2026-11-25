@@ -1,9 +1,9 @@
-ARTEX
+TORQUEX
 ===============
 
-ARTEX is a rebranded, data-free Docker distribution of ARTEX.
+TORQUEX is a rebranded, data-free Docker distribution of ARTEX.
 
-Copyright (C) 2026 ARTEX maintainers for the ARTEX branding, theme,
+Copyright (C) 2026 TORQUEX maintainers for the TORQUEX branding, theme,
 documentation, packaging and other modifications.
 The original ARTEX code remains copyright its authors and contributors.
 
@@ -12,12 +12,12 @@ Upstream project
 ARTEX — https://github.com/RuoJi6/ARTEX
 Original repository — https://github.com/Autumn-27/ARTEX
 Upstream version packaged here: v0.3.30 (commit c23df86)
-ARTEX release version: 0.5.1
+TORQUEX release version: 0.5.1
 
 License
 -------
 The original ARTEX code and this modified distribution are licensed under
-the GNU Affero General Public License, version 3 (AGPL-3.0). The ARTEX
+the GNU Affero General Public License, version 3 (AGPL-3.0). The TORQUEX
 name, logo and branding identify this modified build; they do not relicense
 the upstream code. The complete license text is
 in the LICENSE file, which is included in this source tree and in the
@@ -33,10 +33,10 @@ Changes in this distribution
 Only presentation and packaging were changed; the scanning engine and its
 behaviour are unmodified.
 
-  * Product name and user-facing strings: ARTEX -> ARTEX.
+  * Product name and user-facing strings: ARTEX -> TORQUEX.
   * New red / very-dark-grey theme, logo, favicon and brand mark.
   * Sidebar navigation labels are uppercase; sidebar icons use the red accent.
-  * Built-in login identity changed from ARTEX to ARTEX
+  * Built-in login identity changed from ARTEX to TORQUEX
     (server/auth.go). The password hash is unaffected; existing passwords
     still work because the username is a fixed application constant.
   * Startup banner and MCP server title rebranded.
@@ -45,7 +45,7 @@ behaviour are unmodified.
   * Upstream self-update, /api/update/* endpoints, release CI, and the
     upstream release builder were removed so this build cannot replace itself
     with ARTEX.
-  * Browser-visible token/header/storage identifiers renamed to ARTEX, with
+  * Browser-visible token/header/storage identifiers renamed to TORQUEX, with
     legacy ARTEX names accepted for migration.
   * Optional ARTEX_KEY_DIR so the JWT signing key can live on a dedicated
     Docker volume (defaults to the old behaviour when unset).
@@ -56,7 +56,7 @@ behaviour are unmodified.
 Attribution
 -----------
 The ARTEX authors and contributors retain copyright in the original work.
-ARTEX is an independent repackaging and is not affiliated with or
+TORQUEX is an independent repackaging and is not affiliated with or
 endorsed by the ARTEX project.
 
 The upstream terms of use ship with the application (see the in-app terms

@@ -1,6 +1,6 @@
 <div align="center">
 
-# ARTEX
+# TORQUEX
 
 **ARTEX, with the packaging fixed.**
 
@@ -9,9 +9,9 @@ PostgreSQL database, and a recording proxy. This distribution keeps the engine a
 everything around it: deterministic builds, nothing of yours baked in, nothing bound to
 `0.0.0.0`, no updater moving the binary under you.
 
-[![Release](https://img.shields.io/github/v/release/biaastell-ui/artex?label=release&color=ef1d2d)](https://github.com/biaastell-ui/artex/releases)
-[![License](https://img.shields.io/github/license/biaastell-ui/artex?color=ef1d2d)](LICENSE)
-[![Go](https://img.shields.io/github/go-mod/go-version/biaastell-ui/artex?filename=src/go.mod&color=ef1d2d)](src/go.mod)
+[![Release](https://img.shields.io/github/v/release/biaastell-ui/torquex?label=release&color=ef1d2d)](https://github.com/biaastell-ui/torquex/releases)
+[![License](https://img.shields.io/github/license/biaastell-ui/torquex?color=ef1d2d)](LICENSE)
+[![Go](https://img.shields.io/github/go-mod/go-version/biaastell-ui/torquex?filename=src/go.mod&color=ef1d2d)](src/go.mod)
 [![ARTEX](https://img.shields.io/badge/upstream-v0.3.30-555?labelColor=333)](https://github.com/RuoJi6/ARTEX)
 
 [Quick start](#quick-start) · [Why this fork](#why-this-fork) · [Toolchain](#toolchain) · [Configuration](#configuration) · [Data](#data) · [Security](SECURITY.md)
@@ -20,7 +20,7 @@ everything around it: deterministic builds, nothing of yours baked in, nothing b
 
 ---
 
-ARTEX is a rebranded, data-free distribution of [ARTEX](https://github.com/RuoJi6/ARTEX). A
+TORQUEX is a rebranded, data-free distribution of [ARTEX](https://github.com/RuoJi6/ARTEX). A
 planner splits a goal into intents, workers run real tools, and every finding stays bound to the
 assets and traffic that prove it. None of that changed. What changed is how it ships.
 
@@ -34,7 +34,7 @@ assets and traffic that prove it. None of that changed. What changed is how it s
   three named volumes instead of bind mounts into your home directory.
 
 <div align="center">
-<img src="screenshots/main.png" width="880" alt="ARTEX console" />
+<img src="screenshots/main.png" width="880" alt="TORQUEX console" />
 <sub>Demo data. Findings and CRITICAL styling: <a href="screenshots/findings-highlight.png">second screenshot</a>.</sub>
 </div>
 
@@ -47,15 +47,15 @@ assets and traffic that prove it. None of that changed. What changed is how it s
 One line. Prebuilt binary, database included, no build:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/biaastell-ui/artex/v0.5.9/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/biaastell-ui/torquex/v0.5.9/install.sh | sh
 ```
 
 Open **http://127.0.0.1:8787**. First visit asks you to set the console password; the account name
-is fixed to `ARTEX`.
+is fixed to `TORQUEX`.
 
-It needs Docker and Compose — nothing else. Installs to `~/.artex`, generates the database
-password into `~/.artex/.env`, and picks the first free port from 8787. Stop with
-`cd ~/.artex && docker compose down` (add `-v` to delete the data).
+It needs Docker and Compose — nothing else. Installs to `~/.torquex`, generates the database
+password into `~/.torquex/.env`, and picks the first free port from 8787. Stop with
+`cd ~/.torquex && docker compose down` (add `-v` to delete the data).
 
 <details>
 <summary><b>Other ways to install</b> — full image, release binary, source build</summary>
@@ -65,8 +65,8 @@ password into `~/.artex/.env`, and picks the first free port from 8787. Stop wit
 **Full image** — the recon toolchain and a pinned Chromium, built from source:
 
 ```bash
-git clone https://github.com/biaastell-ui/artex
-cd artex
+git clone https://github.com/biaastell-ui/torquex
+cd torquex
 ./build.sh                 # ~2 min: UI, both binaries, then the image
 cp .env.example .env       # set POSTGRES_PASSWORD
 docker compose up -d
@@ -79,7 +79,7 @@ nothing to pull. Requires Docker with BuildKit, Go 1.26+ and Node 22 with npm.
 **Release binary** — no Docker, no build, needs an existing PostgreSQL:
 
 ```bash
-curl -LO https://github.com/biaastell-ui/artex/releases/download/v0.5.9/artex-0.5.9-linux-amd64.zip
+curl -LO https://github.com/biaastell-ui/torquex/releases/download/v0.5.9/artex-0.5.9-linux-amd64.zip
 unzip artex-0.5.9-linux-amd64.zip && cd artex-0.5.9-linux-amd64
 cp config.example.json config.json    # set database host/port/user/password
 ./start.sh
@@ -95,13 +95,13 @@ supervisor — run it rather than `./artex`, so the process is restarted if it e
 ARTEX is maintained and works. This distribution exists because its install path leaves several
 things to chance that are cheap to pin down.
 
-| | ARTEX v0.3.30 | ARTEX |
+| | ARTEX v0.3.30 | TORQUEX |
 |---|---|---|
 | Toolchain | Node installed via `curl … \| bash` | official tarball, SHA-256 verified in the Dockerfile |
 | Image contents | whatever is in the checkout | staged context; the build fails if `.env`, `config.json`, `jwt.key`, a database, a log or a custom skill reaches it |
 | Bind address | `0.0.0.0` on a VPS | `127.0.0.1` in the shipped compose file |
 | State | `./data` and `./skills` bind mounts | three named volumes, nothing from your home directory |
-| JWT key | next to task data | separate volume (`artex_keys`) |
+| JWT key | next to task data | separate volume (`torquex_keys`) |
 | Updates | in-app updater swaps the binary | none; the image tag is the deploy unit |
 | Default locale | Chinese | English |
 | Browser tooling | downloaded on first use | pinned Playwright + Chromium, preinstalled |
@@ -123,10 +123,10 @@ Ports and credentials live in `.env`:
 | Variable | Default | Notes |
 |---|---|---|
 | `POSTGRES_PASSWORD` | required | no fallback value |
-| `ARTEX_UI_PORT` | `8787` | web UI and API |
-| `ARTEX_PROXY_PORT` | `8788` | traffic recording proxy |
+| `TORQUEX_UI_PORT` | `8787` | web UI and API |
+| `TORQUEX_PROXY_PORT` | `8788` | traffic recording proxy |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | empty | or set the model in the UI |
-| `ARTEX_TAG` | `0.5.9` | image tag |
+| `TORQUEX_TAG` | `0.5.9` | image tag |
 
 The process still reads its historical `ARTEX_*` variable names; those are internal identifiers,
 not branding, and changing them would fork the source for no gain.
@@ -141,9 +141,9 @@ Prerequisites: Docker with BuildKit, Go 1.26+, Node 22 with npm.
    logs) or skills other than the three upstream ones;
 2. builds the static UI and both Linux binaries with `-trimpath -ldflags "-s -w -buildid="`;
 3. stages a minimal Docker context and asserts it is still clean;
-4. builds `artex:<version>` and `artex:latest`.
+4. builds `torquex:<version>` and `torquex:latest`.
 
-`VERSION=0.5.9 IMAGE=artex ./build.sh` overrides the defaults.
+`VERSION=0.5.9 IMAGE=torquex ./build.sh` overrides the defaults.
 
 To build by hand:
 
@@ -162,21 +162,21 @@ Three named volumes, and nothing else:
 
 | Volume | Holds |
 |---|---|
-| `artex_data` | tasks, sessions, evidence, transcripts, traffic |
-| `artex_keys` | JWT signing key |
-| `artex_pgdata` | PostgreSQL |
+| `torquex_data` | tasks, sessions, evidence, transcripts, traffic |
+| `torquex_keys` | JWT signing key |
+| `torquex_pgdata` | PostgreSQL |
 
 Back up state and keys:
 
 ```bash
-docker run --rm -v artex_data:/d -v artex_keys:/k -v "$PWD":/b alpine \
+docker run --rm -v torquex_data:/d -v torquex_keys:/k -v "$PWD":/b alpine \
   sh -c 'tar czf /b/state.tgz -C /d . && tar czf /b/keys.tgz -C /k .'
 ```
 
 `docker compose down -v` deletes them. No host directory is ever removed.
 
-Migrating from an ARTEX checkout is manual and optional: copy its `data/` into `artex_data`, its
-`jwt.key` into `artex_keys`, then dump and restore PostgreSQL into `artex_pgdata`. Nothing is
+Migrating from an ARTEX checkout is manual and optional: copy its `data/` into `torquex_data`, its
+`jwt.key` into `torquex_keys`, then dump and restore PostgreSQL into `torquex_pgdata`. Nothing is
 picked up implicitly.
 
 ## Source and license
