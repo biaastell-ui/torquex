@@ -18,6 +18,7 @@ import (
 
 	"github.com/Autumn-27/artex/agent"
 	"github.com/Autumn-27/artex/config"
+	"github.com/Autumn-27/artex/internal/diagnostics"
 	"github.com/Autumn-27/artex/server"
 )
 
@@ -74,6 +75,9 @@ func run() int {
 	// capture backend logs into the in-memory sink (still to stderr) so the /logs
 	// page can show a live log stream. Do this first, to catch startup logs too.
 	server.StartLogCapture()
+
+	// 启动自检：记录一次运行环境与版本信息（异步，失败不影响启动）
+	diagnostics.Collect(*dataDir, config.KeyDir())
 
 	// surface which config file the binary reads (absolute, so `go run`'s relative
 	// "config.json" — resolved against the CWD — is unambiguous).

@@ -1,0 +1,20 @@
+# syntax=docker/dockerfile:1
+#
+# Minimal runtime image: a prebuilt Linux binary, nothing else. This is the
+# installer path — no Go, no Node, no npm on the host. Pull something like the
+# full image when you want the recon toolchain and the pinned browser.
+FROM python:3.12-slim-bookworm
+
+WORKDIR /app
+COPY artex /app/artex
+COPY start.sh /app/start.sh
+COPY LICENSE NOTICE /app/
+
+RUN chmod +x /app/artex /app/start.sh && mkdir -p /app/data /app/keys
+
+ENV TZ=Europe/Rome
+ENV ARTEX_KEY_DIR=/app/keys
+VOLUME ["/app/data", "/app/keys"]
+EXPOSE 8787 8788
+ENTRYPOINT ["/app/start.sh"]
+CMD ["-addr", ":8787", "-proxy", ":8788"]
