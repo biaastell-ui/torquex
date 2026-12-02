@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="src/web/public/logo.svg" width="84" alt="ARTEX logo" />
+<img src="src/web/public/logo.svg" width="84" alt="TORQUEX logo" />
 
-# ARTEX
+# TORQUEX
 
 **Autonomous security testing that keeps the evidence.**
 
@@ -17,9 +17,9 @@ traffic that support it.
 
 ---
 
-ARTEX is a rebranded, data-free distribution of
+TORQUEX is a rebranded, data-free distribution of
 [ARTEX](https://github.com/RuoJi6/ARTEX) v0.3.30. The scanning engine is
-unchanged; this build adds the ARTEX name, red/dark-grey theme, new logo,
+unchanged; this build adds the TORQUEX name, red/dark-grey theme, new logo,
 English default, and a cleaned-up deployment. It is not affiliated with or
 endorsed by the ARTEX project.
 
@@ -36,23 +36,23 @@ endorsed by the ARTEX project.
 
 ## Preview
 
-![ARTEX overview](screenshots/main.png)
+![TORQUEX overview](screenshots/main.png)
 
 ## Quick start
 
 Requirements: Docker with BuildKit, Go 1.22+, Node.js 22+ and npm.
 
 ```bash
-git clone <your-repo-url> ARTEX
-cd ARTEX
+git clone <your-repo-url> TORQUEX
+cd TORQUEX
 
-./build.sh                 # builds UI + Linux binaries + artex:0.5.1
+./build.sh                 # builds UI + Linux binaries + torquex:0.5.1
 cp .env.example .env       # set POSTGRES_PASSWORD
 docker compose up -d
 ```
 
 Open **http://127.0.0.1:8787**. The first visit asks you to set the login
-password. The username is fixed: `ARTEX`.
+password. The username is fixed: `TORQUEX`.
 
 The image is built locally; it is not published to a registry. If it already
 exists, skip `./build.sh`.
@@ -62,23 +62,23 @@ exists, skip `./build.sh`.
 | Variable | Purpose |
 | --- | --- |
 | `POSTGRES_PASSWORD` | Required database password |
-| `ARTEX_UI_PORT` | Web UI / API port, default `8787` |
-| `ARTEX_PROXY_PORT` | Traffic recording proxy, default `8788` |
+| `TORQUEX_UI_PORT` | Web UI / API port, default `8787` |
+| `TORQUEX_PROXY_PORT` | Traffic recording proxy, default `8788` |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | LLM credentials; can also be set in the UI |
 | `ARTEX_LLM_PROVIDER` / `ARTEX_LLM_MODEL` | Optional LLM provider and model |
 | `ARTEX_LLM_BASE_URL` / `ARTEX_LLM_PROXY` | Optional compatible endpoint and outbound proxy |
 | `TZ` | Container timezone, default `Europe/Rome` |
 
 `ARTEX_*` names are historical internal identifiers kept for compatibility.
-Only the user-facing product name is ARTEX.
+Only the user-facing product name is TORQUEX.
 
 ## Data and isolation
 
 The stack uses named Docker volumes only:
 
-- `artex_data` — tasks, sessions, evidence, transcripts
-- `artex_keys` — JWT signing key
-- `artex_pgdata` — PostgreSQL
+- `torquex_data` — tasks, sessions, evidence, transcripts
+- `torquex_keys` — JWT signing key
+- `torquex_pgdata` — PostgreSQL
 
 No host directory is bind-mounted. The image itself contains only the backend,
 entrypoint, upstream skills, license and notice.
@@ -117,9 +117,9 @@ The full `go test ./...` suite needs a disposable PostgreSQL database via
 
 ## License and use
 
-ARTEX is licensed under **AGPL-3.0**; see [LICENSE](LICENSE). It is a
+TORQUEX is licensed under **AGPL-3.0**; see [LICENSE](LICENSE). It is a
 modified distribution of ARTEX, so it must remain under AGPL-3.0. Upstream
 copyright and attribution are kept in [NOTICE](NOTICE).
 
-Use ARTEX only against systems you own or are explicitly authorized to test,
+Use TORQUEX only against systems you own or are explicitly authorized to test,
 and comply with applicable law and the in-app terms.
